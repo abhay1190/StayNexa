@@ -359,5 +359,5 @@ body {
 /* MAP  */
 #map {
     height: 300px;
-    width: 80vh;
+    width: 100%;
 }

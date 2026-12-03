@@ -1,4 +1,41 @@
 <% layout("/layouts/boilerplate") %>
+<div id="filters">
+        <div class="filter">
+            <div><i class="fa-solid fa-fire"></i> </div>
+            <p>Trending</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-bed"></i> </div>
+            <p>Rooms</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain-city"></i> </div>
+            <p>Iconic Cities</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-mountain"></i> </div>
+            <p>Mountain</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-brands fa-fort-awesome"></i> </div>
+            <p>Castles</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i> </div>
+            <p>Amazing Pools</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-campground"></i> </div>
+            <p>Camping</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-solid fa-cow"></i> </div>
+            <p>Farms</p>
+        </div>
+        <div class="filter">
+            <div><i class="fa-regular fa-snowflake"></i> </div>
+            <p>Arctic</p>
+        </div>
         <div class="tax-toggle">
             <div class="form-check-reverse form-switch">
                 <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
@@ -6,7 +43,7 @@
             </div>
         </div>
     </div>
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3 ms-1 me-1">
         <% for(listing of allListings){ %>
             <div class="col">
                 <a href="/listings/<%= listing.id %>" class="listing-link">
@@ -21,7 +58,7 @@
                                 </b>
                                 <br>
                                 &#8377; <%= listing.price.toLocaleString("en-IN") %> / night
-                                    <i class="tax-info"> &nbsp; &nbsp; +18% GST</i>
+                                    <b><i class="tax-info"> &nbsp; &nbsp; <%=Math.round(listing.price + listing.price * 0.18).toLocaleString("en-IN") %> / night%> </i></b>
                             </p>
                         </div>
                     </div>
