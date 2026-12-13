@@ -27,6 +27,21 @@
                         <label for="image" class="form-label">Upload new Image</label>
                         <input type="file" name="listing[image]" class="form-control" />
                     </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select name="listing[category]" class="form-control" required>
+                            <option value="">Select a category</option>
+                            <option value="rooms" <%= listing.category === "rooms" ? "selected" : "" %>>Rooms</option>
+                            <option value="iconic cities" <%= listing.category === "iconic cities" ? "selected" : "" %>>Iconic Cities</option>
+                            <option value="mountains" <%= listing.category === "mountains" ? "selected" : "" %>>Mountains</option>
+                            <option value="pools" <%= listing.category === "pools" ? "selected" : "" %>>Pools</option>
+                            <option value="castles" <%= listing.category === "castles" ? "selected" : "" %>>Castles</option>
+                            <option value="camping" <%= listing.category === "camping" ? "selected" : "" %>>Camping</option>
+                            <option value="farm" <%= listing.category === "farm" ? "selected" : "" %>>Farm</option>
+                            <option value="arctic" <%= listing.category === "arctic" ? "selected" : "" %>>Arctic</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a category</div>
+                    </div>
                     <div class="row">
                         <div class="mb-3 col-md-4">
                             <label for="price" class="form-label">Price</label>

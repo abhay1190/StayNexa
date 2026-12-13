@@ -9,13 +9,13 @@
             <div class="navbar-nav">
                 <a class="nav-link" href="/listings">StayNexa</a>
             </div>
-            <!-- <div class="navbar-nav ms-auto">
-                <form class="d-flex" role="search">
-                    <input class="form-control me-2 search-inp" type="search" placeholder="Search Destination" />
+            <div class="navbar-nav ms-auto">
+                <form class="d-flex" role="search" onsubmit="searchDest(event)">
+                    <input class="form-control me-2 search-inp" id="searchDest" type="search" placeholder="Search Destination" />
                     <button class="btn search-btn" type="submit"><i
                             class="fa-solid fa-magnifying-glass"></i>Search</button>
                 </form>
-            </div> -->
+            </div>
             <div class="navbar-nav ms-auto">
                 <a class="nav-link" href="/listings/new">Airbnb your home</a>
                 <% if (!currUser) { %>
