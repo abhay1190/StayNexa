@@ -3,16 +3,37 @@ const mbxGeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const maptoken = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: maptoken });
 
-function searchDest(event) {
-    event.preventDefault();
-    const searchbox = document.getElementById("searchbox");
-    console.log(searchbox.value);
+function escapeRegex(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-
 module.exports.index = async (req, res) => {
-    let allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings, searchDest });
+    const search = String(req.query.q || '').trim();
+    const searchWords = search.split(/[\s,]+/).filter(Boolean).slice(0, 5);
+    if (searchWords.length === 0) {
+        const allListings = await Listing.find({});
+        return res.render("listings/index.ejs", { allListings });
+    }
+
+    const searchFilter = {
+        $and: searchWords.map((searchWord) => {
+            const safe = escapeRegex(searchWord);
+            return {
+                $or: [
+                    { location: { $regex: safe, $options: "i" } },
+                    { country: { $regex: safe, $options: "i" } },
+                ],
+            };
+        }),
+    };
+
+    const allListings = await Listing.find(searchFilter);
+
+    if (allListings.length === 0) {
+        req.flash("error", `No listings found for "${search}"`);
+        return res.redirect("/listings");
+    }
+    res.render("listings/index.ejs", { allListings });
 }
 
 module.exports.renderNewForm = (req, res) => {

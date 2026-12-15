@@ -10,8 +10,8 @@
                 <a class="nav-link" href="/listings">StayNexa</a>
             </div>
             <div class="navbar-nav ms-auto">
-                <form class="d-flex" role="search" onsubmit="searchDest(event)">
-                    <input class="form-control me-2 search-inp" id="searchDest" type="search" placeholder="Search Destination" />
+                <form class="d-flex" role="search" action="/listings?" method="get" novalidate class="needs-validation">
+                    <input class="form-control me-2 search-inp" name="q" id="searchDest" type="search" placeholder="Search Destination" />
                     <button class="btn search-btn" type="submit"><i
                             class="fa-solid fa-magnifying-glass"></i>Search</button>
                 </form>
