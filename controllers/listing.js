@@ -13,7 +13,11 @@ module.exports.index = async (req, res) => {
     const searchWords = search.split(/[\s,]+/).filter(Boolean).slice(0, 5);
     if (searchWords.length === 0) {
         if (Filter) {
-            const allListings = await Listing.find({category:Filter});
+            const allListings = await Listing.find({ category: Filter });
+            if (allListings.length === 0) {
+                req.flash("error", `No listings found for "${Filter}"`);
+                return res.redirect("/listings");
+            }
             return res.render("listings/index.ejs", { allListings, activeCategory: Filter });
         }
     }
