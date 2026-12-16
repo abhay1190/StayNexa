@@ -9,10 +9,13 @@ function escapeRegex(text) {
 
 module.exports.index = async (req, res) => {
     const search = String(req.query.q || '').trim();
+    const Filter = String(req.query.category || '').trim();
     const searchWords = search.split(/[\s,]+/).filter(Boolean).slice(0, 5);
     if (searchWords.length === 0) {
-        const allListings = await Listing.find({});
-        return res.render("listings/index.ejs", { allListings });
+        if (Filter) {
+            const allListings = await Listing.find({category:Filter});
+            return res.render("listings/index.ejs", { allListings, activeCategory: Filter });
+        }
     }
 
     const searchFilter = {
@@ -33,7 +36,7 @@ module.exports.index = async (req, res) => {
         req.flash("error", `No listings found for "${search}"`);
         return res.redirect("/listings");
     }
-    res.render("listings/index.ejs", { allListings });
+    res.render("listings/index.ejs", { allListings, activeCategory: Filter });
 }
 
 module.exports.renderNewForm = (req, res) => {

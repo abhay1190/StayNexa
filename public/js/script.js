@@ -34,3 +34,14 @@ taxswitch.addEventListener("click", () => {
     }
 })
 
+
+// Filters Button
+const filters = document.querySelectorAll(".filter");
+
+filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+        filters.forEach((f) => f.classList.remove("active")); // sabse hatao
+        filter.classList.add("active"); // sirf click wale par lagao
+    });
+});
+
